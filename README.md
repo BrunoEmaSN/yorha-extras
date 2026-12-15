@@ -13,7 +13,7 @@ Lo que un theme no puede llevar adentro:
 
     omarchy-theme-install https://github.com/BrunoEmaSN/omarchy-yorha-theme
     omarchy-theme-install https://github.com/BrunoEmaSN/omarchy-yorha-dark-theme
-    git clone https://github.com/TU_USUARIO/yorha-extras && cd yorha-extras
+    git clone https://github.com/BrunoEmaSN/yorha-extras && cd yorha-extras
     ./install.sh
 
 Cada parte pregunta antes de instalarse y hace backup (`.yorha-bak`) de lo que reemplaza.
