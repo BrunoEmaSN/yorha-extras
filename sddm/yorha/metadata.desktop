@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=YoRHa
+Description=NieR:Automata login
+Author=Bruno
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+Theme-Id=yorha
+Theme-API=2.0
+QtVersion=6

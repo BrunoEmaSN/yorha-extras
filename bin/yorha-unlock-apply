@@ -1,0 +1,15 @@
+#!/bin/bash
+set -e
+DIR=/usr/share/plymouth/themes/omarchy-nier
+S=/usr/local/share/yorha-unlock
+case "$1" in
+  yorha)      BG="0.855, 0.831, 0.733" ;;
+  yorha-dark) BG="0.165, 0.157, 0.133" ;;
+  *) exit 1 ;;
+esac
+[ "$(cat /var/lib/yorha-unlock.mode 2>/dev/null)" = "$1" ] && exit 0
+install -m 644 "$S/$1"/*.png "$DIR/"
+sed -i -E "s/(Window\.SetBackground(Top|Bottom)Color)\s*\([^)]*\)/\1($BG)/" "$DIR/omarchy-nier.script"
+plymouth-set-default-theme omarchy-nier
+if command -v limine-mkinitcpio >/dev/null; then limine-mkinitcpio; else mkinitcpio -P; fi
+echo "$1" > /var/lib/yorha-unlock.mode
