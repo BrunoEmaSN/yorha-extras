@@ -14,13 +14,8 @@ done
 mkdir -p ~/.config/yorha ~/.config/gtk-3.0 ~/.config/gtk-4.0
 backup ~/.config/gtk-4.0/gtk.css; backup ~/.config/gtk-3.0/gtk.css
 cp "$HERE"/gtk/*.css ~/.config/yorha/
-cp "$HERE/bin/yorha-hook.sh" ~/.config/yorha/hook.sh
-chmod +x ~/.config/yorha/hook.sh
-HOOK=~/.config/omarchy/hooks/theme-set
-mkdir -p "$(dirname "$HOOK")"
-[ -f "$HOOK" ] || printf '#!/bin/bash\n' > "$HOOK"
-grep -q 'yorha/hook.sh' "$HOOK" || echo '~/.config/yorha/hook.sh "$1"' >> "$HOOK"
-chmod +x "$HOOK"
+mkdir -p ~/.config/omarchy/hooks/theme-set.d
+install -m 755 "$HERE/bin/yorha-hook.sh" ~/.config/omarchy/hooks/theme-set.d/yorha
 
 # 2. Hyprlock
 if ask "¿Instalar el layout de Hyprlock? (reemplaza ~/.config/hypr/hyprlock.conf, con backup)"; then
